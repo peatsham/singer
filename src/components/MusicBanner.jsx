@@ -1,38 +1,36 @@
 "use client";
 
-import { useRef, useState } from "react";
-import styles from "./MusicBanner.module.css";
+import { useRef, useEffect } from "react";
 
-export default function MusicBanner({ title, audioSrc }) {
+export default function MusicBanner({
+  title,
+  audioSrc,
+  isActive,
+  onPlay,
+}) {
   const audioRef = useRef(null);
-  const [playing, setPlaying] = useState(false);
 
-  const togglePlay = async () => {
-    const audio = audioRef.current;
-    if (!audio) return;
+  useEffect(() => {
+    if (!audioRef.current) return;
 
-    try {
-      if (audio.paused) {
-        await audio.play();
-        setPlaying(true);
-      } else {
-        audio.pause();
-        setPlaying(false);
-      }
-    } catch (err) {
-      console.error("Playback failed:", err);
+    if (isActive) {
+      audioRef.current.play();
+    } else {
+      audioRef.current.pause();
+      audioRef.current.currentTime = 0;
     }
-  };
+  }, [isActive]);
 
   return (
-    <div className={styles.banner}>
-      <h2 className={styles.title}>{title}</h2>
+    <div>
+      <p>{title}</p>
 
-      <button className={styles.button} onClick={togglePlay}>
-        {playing ? "Pause Music" : "Play Music"}
-      </button>
-
-      <audio ref={audioRef} src={audioSrc} preload="auto" />
+      <audio
+        ref={audioRef}
+        src={audioSrc}
+        controls
+        onPlay={onPlay}   // 👈 THIS is the key fix
+      />
     </div>
   );
 }
