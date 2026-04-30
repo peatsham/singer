@@ -22,7 +22,7 @@ export default function MusicBanner({
   }, [isActive]);
 
   return (
-    <div>
+    <div className="music-banner">
       <p>{title}</p>
 
       <audio

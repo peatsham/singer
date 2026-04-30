@@ -17,18 +17,22 @@ export default function Home() {
   };
 
   return (
-    <main>
-      <h1>Singer Page</h1>
+    <div className="hero">
+      <img src="/images/drift.jpg" alt="Background" className="hero-img" />
 
-      {tracks.map((track, index) => (
-        <MusicBanner
-          key={index}
-          title={track.title}
-          audioSrc={track.src}
-          isActive={activeIndex === index}
-          onPlay={() => handlePlay(index)}
-        />
-      ))}
-    </main>
+      <div className="overlay">
+        <h1>Singer Page</h1>
+
+        {tracks.map((track, index) => (
+          <MusicBanner
+            key={index}
+            title={track.title}
+            audioSrc={track.src}
+            isActive={activeIndex === index}
+            onPlay={() => handlePlay(index)}
+          />
+        ))}
+      </div>
+    </div>
   );
-}
+} // 👈 THIS was missing
